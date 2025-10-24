@@ -1,70 +1,147 @@
-# Getting Started with Create React App
+# SetDívidas
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+SetDívidas is a personal finance tracking application that helps users manage their expenses, income, and fixed costs. Built with React and Supabase, it provides a comprehensive dashboard to visualize your financial situation.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Authentication**: Email-based login and signup using Supabase Auth
+- **Dashboard**: Overview of income, expenses, and net balance
+- **Bank Statements**: Track all your transactions with categories
+- **Fixed Costs Management**: Manage recurring monthly expenses and income (e.g., salary, rent)
+- **Settings**: Update account information and password
+- **Responsive Design**: Works on both desktop and mobile devices
 
-### `npm start`
+## Technologies Used
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React 18
+- Supabase (Authentication & Database)
+- React Router DOM (Navigation)
+- CSS (Styling)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Installation
 
-### `npm test`
+1. Clone the repository or create the project following the setup below
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Create a Supabase project at [supabase.com](https://supabase.com)
+4. Copy your Supabase URL and Anon Key
+5. Create a `.env` file in the root directory with the following:
+   ```
+   REACT_APP_SUPABASE_URL=your_supabase_project_url
+   REACT_APP_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
+6. Start the development server:
+   ```bash
+   npm start
+   ```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Project Structure
 
-### `npm run build`
+```
+src/
+├── components/           # React components
+│   ├── Login.js          # Login/signup form
+│   ├── Home.js           # Dashboard/home page
+│   ├── Statements.js     # Bank statements/extratos page
+│   ├── FixedCosts.js     # Fixed costs management page
+│   ├── Settings.js       # Settings page
+│   └── Sidebar.js        # Navigation sidebar
+├── contexts/             # React contexts
+│   └── AuthContext.js    # Authentication context
+├── supabaseClient.js     # Supabase client configuration
+├── App.js                # Main application component
+└── index.js              # Entry point
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Database Schema
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The application uses the following tables in Supabase:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 1. Users
+- `id` (UUID) - Primary key, references auth.users.id
+- `email` (TEXT) - User's email address
+- `created_at` (TIMESTAMP) - Account creation timestamp
+- `updated_at` (TIMESTAMP) - Last update timestamp
 
-### `npm run eject`
+### 2. Bank Statements (Extratos)
+- `id` (UUID) - Primary key
+- `user_id` (UUID) - Foreign key to users table
+- `amount` (NUMERIC) - Transaction amount (positive for income, negative for expenses)
+- `transaction_type` (TEXT) - 'income' or 'expense'
+- `category` (TEXT) - Category of the transaction (e.g., 'market', 'food', 'drink', 'gym')
+- `description` (TEXT) - Optional description of the transaction
+- `date` (DATE) - Date of the transaction
+- `created_at` (TIMESTAMP) - Record creation timestamp
+- `updated_at` (TIMESTAMP) - Last update timestamp
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 3. Fixed Costs
+- `id` (UUID) - Primary key
+- `user_id` (UUID) - Foreign key to users table
+- `name` (TEXT) - Name of the fixed cost (e.g., 'rent', 'subscription')
+- `amount` (NUMERIC) - Amount of the fixed cost
+- `category` (TEXT) - Category of the fixed cost
+- `is_income` (BOOLEAN) - Whether this is a fixed income (e.g., salary) or expense
+- `created_at` (TIMESTAMP) - Record creation timestamp
+- `updated_at` (TIMESTAMP) - Last update timestamp
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 4. User Settings
+- `id` (UUID) - Primary key, references auth.users.id
+- `monthly_salary` (NUMERIC) - User's monthly salary/income
+- `currency` (TEXT) - Currency code (e.g., 'BRL')
+- `created_at` (TIMESTAMP) - Record creation timestamp
+- `updated_at` (TIMESTAMP) - Last update timestamp
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Pages
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Login Page
+- Email-based authentication
+- Signup option
+- Password reset functionality
 
-## Learn More
+### Dashboard/Home
+- Financial overview with key metrics
+- Visual representation of income vs expenses
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Bank Statements
+- View all transactions
+- Add new transactions with amount, type, category, and description
+- Filter and search capabilities (not yet implemented)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Fixed Costs
+- Manage recurring monthly expenses and income
+- Set monthly salary
+- Visualize fixed costs impact on finances
 
-### Code Splitting
+### Settings
+- Update email address
+- Change password
+- Account management options
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## How to Use
 
-### Analyzing the Bundle Size
+1. Sign up with your email address
+2. Verify your email (if required by your Supabase settings)
+3. Add your fixed costs (e.g., salary, rent)
+4. Start tracking your bank statements
+5. Monitor your financial health through the dashboard
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Environment Variables
 
-### Making a Progressive Web App
+You'll need to create a `.env` file with the following variables:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- `REACT_APP_SUPABASE_URL` - Your Supabase project URL
+- `REACT_APP_SUPABASE_ANON_KEY` - Your Supabase anon key
 
-### Advanced Configuration
+## Contributing
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a pull request
 
-### Deployment
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
